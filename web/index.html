@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="RAJA RANI : CLASSIC ROYAL — Traditional Royal Deduction Card Game">
+
+  <script>
+    // Unregister legacy Flutter service workers while preserving asset cache
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (var r of registrations) {
+          r.unregister();
+        }
+      });
+    }
+  </script>
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="raja_rani_classic_royal">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Raja Rani: Classic Royal</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #05010B;
+      color: #FFD54F;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    #loading-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #030008;
+      background-image: url('loading_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 999999;
+      opacity: 1;
+      transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @media (orientation: portrait), (max-aspect-ratio: 1/1) {
+      #loading-container {
+        background-image: url('loading_bg_mobile.jpg');
+      }
+      .loading-bar-wrapper {
+        bottom: 36px;
+        width: 86vw;
+      }
+    }
+
+    #loading-container.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-bar-wrapper {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, 82vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .loading-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(8, 20, 48, 0.65);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 16px rgba(0, 180, 255, 0.3), inset 0 1px 3px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+    }
+
+    .loading-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00B0FF, #00E5FF, #76FF03, #00E5FF);
+      background-size: 200% 100%;
+      border-radius: 999px;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.9), 0 0 8px rgba(255, 255, 255, 0.8);
+      animation: fill-fast-load 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards, shimmer-glow 1.5s linear infinite;
+    }
+
+    #loading-container.fade-out .loading-fill {
+      width: 100%;
+      transition: width 0.2s ease-out;
+    }
+
+    @keyframes fill-fast-load {
+      0% { width: 8%; }
+      45% { width: 58%; }
+      85% { width: 84%; }
+      100% { width: 94%; }
+    }
+
+    @keyframes shimmer-glow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-container">
+    <div class="loading-bar-wrapper">
+      <div class="loading-track">
+        <div class="loading-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let loaderDismissed = false;
+
+    function dismissLoader() {
+      if (loaderDismissed) return;
+      loaderDismissed = true;
+      const container = document.getElementById('loading-container');
+      if (container && !container.classList.contains('fade-out')) {
+        container.classList.add('fade-out');
+        setTimeout(() => {
+          if (container && container.parentNode) {
+            container.parentNode.removeChild(container);
+          }
+        }, 320);
+      }
+    }
+
+    // Dismiss immediately when Flutter paints its first frame
+    window.addEventListener('flutter-first-frame', dismissLoader, { once: true });
+
+    // Failsafe so a stalled network/font never strands the overlay
+    setTimeout(dismissLoader, 12000);
+  </script>
+
+  <script src="flutter_bootstrap.js?v=3" async></script>
+</body>
+</html>

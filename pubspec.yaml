@@ -1,0 +1,47 @@
+name: raja_rani_classic_royal
+description: "RAJA RANI : CLASSIC ROYAL — Stage 2 Visual, Animation & Audio Upgrade."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.3.0
+  audioplayers: ^6.1.0
+  supabase_flutter: ^2.18.3
+  socket_io_client: ^3.1.6
+  share_plus: ^13.3.1
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/characters/raja/
+    - assets/images/characters/rani/
+    - assets/images/characters/rajkumar/
+    - assets/images/characters/mantri/
+    - assets/images/characters/senapati/
+    - assets/images/characters/soldier/
+    - assets/images/characters/police/
+    - assets/images/characters/thief/
+    - assets/images/avatars/
+    - assets/images/backgrounds/
+    - assets/images/role_cards/
+    - assets/images/gameplay/
+    - assets/images/ui/
+    - assets/images/branding/
+    - assets/backgrounds/
+    - assets/audio/music/
+    - assets/audio/sfx/
