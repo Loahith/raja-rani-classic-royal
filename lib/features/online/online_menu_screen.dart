@@ -8,6 +8,7 @@ import '../../core/models/online_models.dart';
 import '../../shared/widgets/royal_buttons.dart';
 import '../../shared/widgets/royal_character_portrait.dart';
 import '../../shared/widgets/royal_scaffold.dart';
+import 'widgets/online_shared_widgets.dart';
 
 /// Entry menu for Stage 6 Private Online Multiplayer.
 class OnlineMenuScreen extends StatefulWidget {
@@ -23,13 +24,14 @@ class _OnlineMenuScreenState extends State<OnlineMenuScreen> {
 
   Future<void> _createPrivateRoom() async {
     if (_isCreatingRoom) return;
+    final online = OnlineScope.of(context);
+    online.clearError();
     setState(() {
       _isCreatingRoom = true;
       _errorMessage = null;
     });
 
     GameScope.of(context).playUiClick();
-    final online = OnlineScope.of(context);
     final res = await online.createRoom(const OnlineRoomSettings());
 
     if (!mounted) return;
@@ -39,7 +41,8 @@ class _OnlineMenuScreenState extends State<OnlineMenuScreen> {
       Navigator.pushNamed(context, AppRoutes.onlineLobby);
     } else {
       setState(() {
-        _errorMessage = res.error ?? 'Could not create private room.';
+        _errorMessage =
+            res.error ?? online.lastError ?? 'Could not create private room.';
       });
     }
   }
@@ -47,9 +50,11 @@ class _OnlineMenuScreenState extends State<OnlineMenuScreen> {
   @override
   Widget build(BuildContext context) {
     final account = AccountScope.of(context);
+    final online = OnlineScope.of(context);
     final game = GameScope.of(context);
     final profile = account.profile;
     final isAuthenticated = account.isAuthenticated && profile != null;
+    final activeError = _errorMessage ?? online.lastError;
 
     return RoyalScaffold(
       title: 'Private Online Court',
@@ -62,14 +67,76 @@ class _OnlineMenuScreenState extends State<OnlineMenuScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (_errorMessage != null) ...[
+                if (isAuthenticated &&
+                    (online.connectionStatus !=
+                            OnlineConnectionStatus.disconnected ||
+                        _isCreatingRoom)) ...[
+                  Center(
+                    child: OnlineConnectionPill(status: online.connectionStatus),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (_isCreatingRoom) ...[
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        children: [
+                          const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.2,
+                              color: RoyalTheme.brightGold,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              online.connectionStatus ==
+                                      OnlineConnectionStatus.connected
+                                  ? 'Creating your private royal room...'
+                                  : 'Connecting to Royal Multiplayer Server...',
+                              style: const TextStyle(
+                                color: RoyalTheme.creamText,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (activeError != null && !_isCreatingRoom) ...[
                   Card(
                     color: const Color(0x55CF6679),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text(
-                        _errorMessage!,
-                        style: const TextStyle(color: Colors.white),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.wifi_off_rounded,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              activeError,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

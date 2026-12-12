@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 
 import '../config/multiplayer_config.dart';
@@ -143,7 +144,13 @@ class OnlineController extends ChangeNotifier {
     final resolvedUrl = _overrideServerUrl ?? MultiplayerConfig.serverUrl;
     if (resolvedUrl.isEmpty) {
       _lastError =
-          'Multiplayer server URL is not configured for this release build.';
+          'Multiplayer server URL is not configured for this build.';
+      notifyListeners();
+      return false;
+    }
+    if (!kDebugMode && MultiplayerConfig.isLocalDevHost(resolvedUrl)) {
+      _lastError =
+          'Localhost multiplayer server cannot be used in production builds.';
       notifyListeners();
       return false;
     }

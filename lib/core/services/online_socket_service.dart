@@ -31,6 +31,13 @@ abstract class OnlineSocketService {
 
 /// Real Socket.IO client connecting to the Node.js TypeScript multiplayer backend.
 class SocketIoOnlineService implements OnlineSocketService {
+  SocketIoOnlineService({
+    this.connectTimeout = const Duration(seconds: 35),
+    this.ackTimeout = const Duration(seconds: 10),
+  });
+
+  final Duration connectTimeout;
+  final Duration ackTimeout;
   final _statusController = StreamController<OnlineConnectionStatus>.broadcast();
   final _publicController = StreamController<OnlinePublicState>.broadcast();
   final _privateController = StreamController<OnlinePrivateState>.broadcast();
@@ -91,6 +98,7 @@ class SocketIoOnlineService implements OnlineSocketService {
           .enableReconnection()
           .setReconnectionAttempts(10)
           .setReconnectionDelay(1000)
+          .setReconnectionDelayMax(5000)
           .disableAutoConnect()
           .build(),
     );
@@ -122,9 +130,10 @@ class SocketIoOnlineService implements OnlineSocketService {
     socket.onConnectError((err) {
       debugPrint('[SocketIoOnlineService] connect_error: $err');
       _setStatus(OnlineConnectionStatus.disconnected);
-      final msg = err is Map
+      final raw = err is Map
           ? (err['message']?.toString() ?? 'Connection refused.')
           : err.toString();
+      final msg = _formatConnectionError(raw);
       if (!completer.isCompleted) {
         completer.completeError(Exception(msg));
       } else if (!_errorController.isClosed) {
@@ -179,16 +188,35 @@ class SocketIoOnlineService implements OnlineSocketService {
     socket.connect();
 
     return completer.future.timeout(
-      const Duration(seconds: 15),
+      connectTimeout,
       onTimeout: () {
         if (_status != OnlineConnectionStatus.connected) {
           disconnect();
           throw TimeoutException(
-            'Could not reach multiplayer server at $serverUrl.',
+            'Unable to reach the multiplayer server right now. The server may still be waking up — please try again.',
           );
         }
       },
     );
+  }
+
+  String _formatConnectionError(String raw) {
+    final lower = raw.toLowerCase();
+    if (lower.contains('unauthorized') ||
+        lower.contains('jwt') ||
+        lower.contains('token') ||
+        lower.contains('expired') ||
+        lower.contains('missing bearer')) {
+      return 'Your session is unauthorized or expired. Please sign in again.';
+    }
+    if (lower.contains('socketexception') ||
+        lower.contains('handshakeexception') ||
+        lower.contains('failed host lookup') ||
+        lower.contains('connection refused') ||
+        lower.contains('timed out')) {
+      return 'Unable to connect to the multiplayer server. Please check your internet connection and try again.';
+    }
+    return raw.isEmpty ? 'Connection to multiplayer server failed.' : raw;
   }
 
   @override
@@ -199,7 +227,9 @@ class SocketIoOnlineService implements OnlineSocketService {
     final socket = _socket;
     if (socket == null || !socket.connected) {
       return OnlineActionResult.failure(
-        'Not connected to the multiplayer server.',
+        _status == OnlineConnectionStatus.reconnecting
+            ? 'Reconnecting to the multiplayer server... Please wait and try again.'
+            : 'Not connected to the multiplayer server.',
       );
     }
 
@@ -215,9 +245,9 @@ class SocketIoOnlineService implements OnlineSocketService {
     );
 
     return completer.future.timeout(
-      const Duration(seconds: 8),
+      ackTimeout,
       onTimeout: () => OnlineActionResult.failure(
-        'Server request timed out. Please try again.',
+        'Server request timed out. Please check your connection and try again.',
       ),
     );
   }

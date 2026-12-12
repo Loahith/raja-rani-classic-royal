@@ -5,8 +5,10 @@ import '../../app/app.dart';
 import '../../app/routes.dart';
 import '../../app/theme.dart';
 import '../../core/constants/app_assets.dart';
+import '../../core/models/online_models.dart' show OnlineConnectionStatus;
 import '../../shared/widgets/royal_buttons.dart';
 import '../../shared/widgets/royal_scaffold.dart';
+import 'widgets/online_shared_widgets.dart';
 
 /// Allows entering a 6-character private room code to join friends in real time.
 class JoinRoomScreen extends StatefulWidget {
@@ -36,13 +38,14 @@ class _JoinRoomScreenState extends State<JoinRoomScreen> {
       return;
     }
 
+    final online = OnlineScope.of(context);
+    online.clearError();
     setState(() {
       _isJoining = true;
       _errorMessage = null;
     });
 
     GameScope.of(context).playUiClick();
-    final online = OnlineScope.of(context);
     final res = await online.joinRoom(code);
 
     if (!mounted) return;
@@ -52,13 +55,14 @@ class _JoinRoomScreenState extends State<JoinRoomScreen> {
       Navigator.pushReplacementNamed(context, AppRoutes.onlineLobby);
     } else {
       setState(() {
-        _errorMessage = res.error ?? 'Failed to join room.';
+        _errorMessage = res.error ?? online.lastError ?? 'Failed to join room.';
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final online = OnlineScope.of(context);
     return RoyalScaffold(
       title: 'Join Private Room',
       scene: PalaceScene.palaceCourtyard,
@@ -98,6 +102,43 @@ class _JoinRoomScreenState extends State<JoinRoomScreen> {
                       ),
                     ),
                     const SizedBox(height: 18),
+                    if (online.connectionStatus !=
+                            OnlineConnectionStatus.disconnected ||
+                        _isJoining) ...[
+                      Center(
+                        child: OnlineConnectionPill(
+                          status: online.connectionStatus,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    if (_isJoining) ...[
+                      const Padding(
+                        padding: EdgeInsets.only(bottom: 12),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: RoyalTheme.brightGold,
+                              ),
+                            ),
+                            SizedBox(width: 10),
+                            Text(
+                              'Connecting to Royal Server...',
+                              style: TextStyle(
+                                color: RoyalTheme.creamText,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     if (_errorMessage != null) ...[
                       Container(
                         padding: const EdgeInsets.all(10),

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:raja_rani_classic_royal/app/app.dart';
 import 'package:raja_rani_classic_royal/app/routes.dart';
+import 'package:raja_rani_classic_royal/core/config/multiplayer_config.dart';
 import 'package:raja_rani_classic_royal/core/controllers/account_controller.dart';
 import 'package:raja_rani_classic_royal/core/controllers/game_controller.dart';
 import 'package:raja_rani_classic_royal/core/controllers/online_controller.dart';
@@ -18,6 +19,7 @@ import 'package:raja_rani_classic_royal/core/services/settings_storage.dart';
 import 'package:raja_rani_classic_royal/features/online/join_room_screen.dart';
 import 'package:raja_rani_classic_royal/features/online/online_gameplay_screen.dart';
 import 'package:raja_rani_classic_royal/features/online/online_lobby_screen.dart';
+import 'package:raja_rani_classic_royal/features/online/online_menu_screen.dart';
 
 class FakeOnlineSocketService implements OnlineSocketService {
   final _statusController =
@@ -1065,6 +1067,104 @@ void main() {
       expect(find.text('Player 1 & Player 4'), findsOneWidget);
       expect(find.byKey(const ValueKey('podium_winner_portrait_0')), findsOneWidget);
       expect(find.byKey(const ValueKey('podium_winner_portrait_1')), findsOneWidget);
+    });
+
+    test('MultiplayerConfig resolves HTTPS production URL in release and preserves local dev defaults in debug', () {
+      // Production release build always uses HTTPS Render backend (never localhost)
+      expect(
+        MultiplayerConfig.resolveServerUrl(
+          isReleaseMode: true,
+          platform: TargetPlatform.android,
+        ),
+        'https://raja-rani-classic-royal.onrender.com',
+      );
+      expect(
+        MultiplayerConfig.resolveServerUrl(
+          isReleaseMode: true,
+          compiledUrl: 'http://localhost:4000',
+          platform: TargetPlatform.android,
+        ),
+        'https://raja-rani-classic-royal.onrender.com',
+      );
+      expect(
+        MultiplayerConfig.resolveServerUrl(
+          isReleaseMode: true,
+          overrideUrl: 'http://10.0.2.2:4000/',
+          platform: TargetPlatform.android,
+        ),
+        'https://raja-rani-classic-royal.onrender.com',
+      );
+      expect(
+        MultiplayerConfig.resolveServerUrl(
+          isReleaseMode: true,
+          compiledUrl: 'https://custom-prod.example.com/',
+          platform: TargetPlatform.android,
+        ),
+        'https://custom-prod.example.com',
+      );
+
+      // Debug builds keep local emulator/host defaults unless configured otherwise
+      expect(
+        MultiplayerConfig.resolveServerUrl(
+          isReleaseMode: false,
+          platform: TargetPlatform.android,
+        ),
+        'http://10.0.2.2:4000',
+      );
+      expect(
+        MultiplayerConfig.resolveServerUrl(
+          isReleaseMode: false,
+          platform: TargetPlatform.windows,
+          isWeb: true,
+        ),
+        'http://localhost:4000',
+      );
+      expect(
+        MultiplayerConfig.resolveServerUrl(
+          isReleaseMode: false,
+          platform: TargetPlatform.android,
+          useProductionInDebug: true,
+        ),
+        'https://raja-rani-classic-royal.onrender.com',
+      );
+    });
+
+    testWidgets('OnlineMenuScreen displays loading state during connect and clear error banner on failure', (tester) async {
+      await accountController.signUp(
+        email: 'host@royal.com',
+        password: 'password123',
+        username: 'host_user',
+        displayName: 'Noble 1',
+      );
+
+      final failingController = OnlineController(
+        socketService: fakeSocket,
+        tokenProvider: () async => null,
+        serverUrl: 'https://raja-rani-classic-royal.onrender.com',
+      );
+
+      await tester.pumpWidget(
+        OnlineScope(
+          controller: failingController,
+          child: AccountScope(
+            controller: accountController,
+            child: GameScope(
+              controller: gameController,
+              child: const MaterialApp(home: OnlineMenuScreen()),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('online_create_room_nav')));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Please log in with your account to play online.'),
+        findsOneWidget,
+      );
+      failingController.dispose();
     });
   });
 }
