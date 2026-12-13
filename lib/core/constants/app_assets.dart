@@ -43,6 +43,8 @@ class AppAssets {
   static const String homeBgPortrait = 'assets/backgrounds/home_bg_portrait.jpg';
   static const String homeBgWide = 'assets/backgrounds/home_bg_wide.jpg';
   static const String fallbackHomePalace = 'assets/backgrounds/home_bg.jpg';
+  static const String loadingBgMobile = 'assets/backgrounds/loading_bg_mobile.jpg';
+  static const String loadingBgWide = 'assets/backgrounds/loading_bg.jpg';
   static const String cardBackArtwork = 'assets/images/role_cards/card_back.jpg';
   static const String royalCrest = 'assets/images/branding/royal_crest.png';
 

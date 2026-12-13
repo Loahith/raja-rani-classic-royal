@@ -8,7 +8,6 @@ import '../../core/constants/app_assets.dart';
 import '../../core/controllers/account_controller.dart';
 import '../../core/models/auth_state_data.dart';
 import '../../shared/widgets/palace_backdrop.dart';
-import '../../shared/widgets/royal_crest_header.dart';
 
 /// Royal Loading / Splash screen that boots the application, initializes
 /// controllers, restores credentials, and routes to either [HomeScreen] (if authenticated)
@@ -122,87 +121,107 @@ class _LoadingScreenState extends State<LoadingScreen>
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final isPortrait = size.height >= size.width;
+    final loadingAsset =
+        isPortrait ? AppAssets.loadingBgMobile : AppAssets.loadingBgWide;
+
     return Scaffold(
-      backgroundColor: RoyalTheme.deepPurple,
+      backgroundColor: const Color(0xFF030008),
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Palace Backdrop
-          const PalaceBackdrop(
-            scene: PalaceScene.nightPalace,
-            scrimOpacity: 0.35,
+          Image.asset(
+            loadingAsset,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            filterQuality: FilterQuality.high,
+            errorBuilder: (context, error, stackTrace) => const PalaceBackdrop(
+              scene: PalaceScene.nightPalace,
+              scrimOpacity: 0.35,
+            ),
           ),
-
-          // Content
-          Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Transparent Pulsing Royal Crest Title (no background box)
-                    AnimatedBuilder(
-                      animation: _pulseController,
-                      builder: (context, child) {
-                        final scale = 1.0 + (_pulseController.value * 0.04);
-                        return Transform.scale(
-                          scale: scale,
-                          child: child,
-                        );
-                      },
-                      child: const RoyalCrestHeader(
-                        titleKey: ValueKey('splash_title'),
-                        scale: 1.18,
-                        subtitle: 'CLASSIC ROYAL',
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    const Text(
-                      'The Regal Game of Deduction & Wit',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: RoyalTheme.mutedLavender,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 38),
-
-                    // Royal Loading Progress Indicator
-                    SizedBox(
-                      width: 220,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: const LinearProgressIndicator(
-                          key: ValueKey('splash_loading_indicator'),
-                          minHeight: 6,
-                          backgroundColor: Color(0x33FFDF78),
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            RoyalTheme.brightGold,
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.transparent,
+                  Colors.transparent,
+                  Color(0xBB030008),
+                ],
+                stops: [0.0, 0.68, 1.0],
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedBuilder(
+                        animation: _pulseController,
+                        builder: (context, child) {
+                          final opacity = 0.85 + (_pulseController.value * 0.15);
+                          return Opacity(opacity: opacity, child: child);
+                        },
+                        child: const Text(
+                          'RAJA RANI : CLASSIC ROYAL',
+                          key: ValueKey('splash_title'),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: RoyalTheme.brightGold,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.8,
+                            shadows: [
+                              Shadow(color: Colors.black, blurRadius: 10),
+                            ],
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Animated status message
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 250),
-                      child: Text(
-                        _loadingPhrases[_messageIndex],
-                        key: ValueKey('splash_phrase_$_messageIndex'),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: RoyalTheme.creamText,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 0.4,
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: 240,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: const LinearProgressIndicator(
+                            key: ValueKey('splash_loading_indicator'),
+                            minHeight: 7,
+                            backgroundColor: Color(0x66081430),
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              Color(0xFF00E5FF),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 10),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        child: Text(
+                          _loadingPhrases[_messageIndex],
+                          key: ValueKey('splash_phrase_$_messageIndex'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: RoyalTheme.creamText,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.4,
+                            shadows: [
+                              Shadow(color: Colors.black, blurRadius: 8),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
