@@ -16,7 +16,7 @@ import '../../shared/widgets/royal_crest_header.dart';
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({
     super.key,
-    this.splashDuration = const Duration(milliseconds: 1400),
+    this.splashDuration = const Duration(seconds: 3),
   });
 
   /// Duration to display the royal splash presentation before routing.
