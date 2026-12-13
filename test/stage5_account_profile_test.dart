@@ -195,8 +195,8 @@ void main() {
       expect(find.byKey(const ValueKey('splash_title')), findsOneWidget);
       expect(find.byKey(const ValueKey('splash_loading_indicator')), findsOneWidget);
 
-      // Advance past splash duration (1400ms)
-      await tester.pump(const Duration(milliseconds: 1500));
+      // Advance past splash duration (3s default)
+      await tester.pump(const Duration(milliseconds: 3100));
       await tester.pump(const Duration(milliseconds: 300));
 
       // Unauthenticated player lands on LoginScreen with only Google and Guest options
@@ -229,7 +229,7 @@ void main() {
         ),
       );
 
-      await tester.pump(const Duration(milliseconds: 1500));
+      await tester.pump(const Duration(milliseconds: 3100));
       await tester.pump(const Duration(milliseconds: 400));
 
       // Authenticated player lands on HomeScreen front page
