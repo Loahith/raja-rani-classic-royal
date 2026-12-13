@@ -361,7 +361,9 @@ class SupabaseAuthService implements AuthService {
       _emit(_currentState.copyWith(isLoading: true));
       final launched = await c.auth.signInWithOAuth(
         provider,
-        redirectTo: kIsWeb ? Uri.base.origin : null,
+        redirectTo: kIsWeb
+    ? Uri.base.origin
+    : 'io.supabase.flutter://login-callback/',
       );
       _emit(_currentState.copyWith(isLoading: false));
       if (!launched) {
