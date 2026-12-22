@@ -214,6 +214,9 @@ class CustomCardImageProcessor {
         (312, 400),
         (250, 320),
         (195, 250),
+        (156, 200),
+        (125, 160),
+        (98, 125),
       ];
 
       for (final (outW, outH) in sizes) {

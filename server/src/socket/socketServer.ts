@@ -61,13 +61,14 @@ export class MultiplayerSocketServer {
       });
 
     this.io = new Server(httpServer, {
+      maxHttpBufferSize: 5 * 1024 * 1024,
       cors: {
         origin: config.clientOrigins,
         methods: ['GET', 'POST'],
         credentials: true,
       },
-      pingInterval: 15_000,
-      pingTimeout: 10_000,
+      pingInterval: 20_000,
+      pingTimeout: 25_000,
     });
 
     this.registerAuthMiddleware();
@@ -603,6 +604,7 @@ export class MultiplayerSocketServer {
           if (myPrivate) {
             socket.emit('game:privateState', myPrivate);
           }
+          this.emitRoomSharedCardsToSocket(result.room.code, socket);
           ack?.({
             ok: true,
             roomCode: result.room.code,

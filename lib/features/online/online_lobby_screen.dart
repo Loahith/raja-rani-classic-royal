@@ -843,7 +843,29 @@ class _OnlineCustomCardsCard extends StatelessWidget {
     );
 
     if (consent == true && context.mounted) {
-      await online.setCustomCardSharing(consent: true, cards: payload);
+      final res =
+          await online.setCustomCardSharing(consent: true, cards: payload);
+      if (!context.mounted) return;
+      if (res.ok) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Shared ${payload.length} custom card portrait(s) with the room!',
+            ),
+            backgroundColor: const Color(0xFF1B5E20),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              res.error ??
+                  'Could not share custom cards. Please check your connection and try again.',
+            ),
+            backgroundColor: RoyalTheme.crimsonAlert,
+          ),
+        );
+      }
     }
   }
 

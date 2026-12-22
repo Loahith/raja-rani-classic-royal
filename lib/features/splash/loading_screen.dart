@@ -136,6 +136,7 @@ class _LoadingScreenState extends State<LoadingScreen>
             fit: BoxFit.cover,
             width: double.infinity,
             height: double.infinity,
+            gaplessPlayback: true,
             filterQuality: FilterQuality.high,
             errorBuilder: (context, error, stackTrace) => const PalaceBackdrop(
               scene: PalaceScene.nightPalace,

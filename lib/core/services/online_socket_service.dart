@@ -244,8 +244,11 @@ class SocketIoOnlineService implements OnlineSocketService {
       },
     );
 
+    final effectiveTimeout = event == 'room:shareCustomCards'
+        ? const Duration(seconds: 25)
+        : ackTimeout;
     return completer.future.timeout(
-      ackTimeout,
+      effectiveTimeout,
       onTimeout: () => OnlineActionResult.failure(
         'Server request timed out. Please check your connection and try again.',
       ),

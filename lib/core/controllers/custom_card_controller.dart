@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -173,9 +174,9 @@ class CustomCardController extends ChangeNotifier {
     nextMap[role] = record;
 
     // If user customized a card while previously in Default mode, switch cleanly
-    // to Custom Cards so their new photo is immediately usable.
+    // to Mixed Cards so their new photo is immediately usable with per-role toggles.
     final nextMode = _state.mode == CardCustomizationMode.defaultCards
-        ? CardCustomizationMode.customCards
+        ? CardCustomizationMode.mixedCards
         : _state.mode;
 
     _state = _state.copyWith(
@@ -221,13 +222,30 @@ class CustomCardController extends ChangeNotifier {
   }
 
   /// Exports active custom cards strictly for user-consented online room sharing.
-  /// Strips all local file paths/storage keys and enforces per-image byte limits.
+  /// Strips all local file paths/storage keys, caps total encoded payload safely
+  /// below Socket.IO's default 1 MB frame limit, and yields between cards.
   Future<List<Map<String, dynamic>>> exportValidatedSharePayload() async {
     if (_state.mode == CardCustomizationMode.defaultCards) {
       return const [];
     }
-    final payload = <Map<String, dynamic>>[];
+    final activeRoles = <RoleType>[];
     for (final role in RoleType.values) {
+      if (_state.resolveForRole(role) != null) {
+        activeRoles.add(role);
+      }
+    }
+    if (activeRoles.isEmpty) return const [];
+
+    // Keep combined raw bytes <= 600 KB (~800 KB base64) so even 8 cards never
+    // trip Engine.IO's default 1 MB disconnect limit or stall mobile connections.
+    const maxTotalRawBytes = 600 * 1024;
+    final perCardMaxBytes = math.min(
+      CustomCardImageProcessor.maxOnlineSharedBytes,
+      math.max(55 * 1024, maxTotalRawBytes ~/ activeRoles.length),
+    );
+
+    final payload = <Map<String, dynamic>>[];
+    for (final role in activeRoles) {
       final resolved = _state.resolveForRole(role);
       if (resolved == null) continue;
       final cached = _imageCache[role]?.bytes ??
@@ -235,14 +253,19 @@ class CustomCardController extends ChangeNotifier {
       if (cached == null || cached.isEmpty) continue;
 
       Uint8List shareBytes = cached;
-      if (shareBytes.length > CustomCardImageProcessor.maxOnlineSharedBytes) {
+      if (shareBytes.length > perCardMaxBytes) {
+        // Yield so Flutter UI & Socket.IO keep-alive pings stay responsive.
+        await Future<void>.delayed(Duration.zero);
         try {
           final compressed = await CustomCardImageProcessor.cropAndOptimize(
             sourceBytes: shareBytes,
-            maxBytes: CustomCardImageProcessor.maxOnlineSharedBytes,
+            maxBytes: perCardMaxBytes,
           );
           shareBytes = compressed.bytes;
-        } catch (_) {
+        } catch (err) {
+          debugPrint(
+            '[CustomCardController] Skipping ${role.name} from room share: $err',
+          );
           continue;
         }
       }
