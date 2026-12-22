@@ -186,6 +186,7 @@ Navigate to the server directory:
 cd server
 ```
 
+<<<<<<< HEAD
 Install dependencies:
 
 ```bash
@@ -251,9 +252,47 @@ npm test
 Build the backend:
 
 ```bash
-# Android Debug APK (requires Android SDK)
-flutter build apk --debug
-
-# Web Release Bundle
-flutter build web --release
+npm run build
 ```
+
+---
+
+## 🌐 Online Multiplayer
+
+The project includes a Node.js backend for online multiplayer functionality.
+
+The backend supports room management, player connections, game events, reconnection handling, and bot-related operations.
+
+Online multiplayer requires the backend to be running and the Supabase configuration to be valid.
+
+---
+
+
+## 👨‍💻 Developer
+
+**Loahith V**
+
+GitHub: [@Loahith](https://github.com/Loahith)
+
+Project Repository: [RAJA RANI : CLASSIC ROYAL](https://github.com/Loahith/raja-rani-classic-royal)
+
+---
+
+## 🏆 Project Completion
+
+RAJA RANI : CLASSIC ROYAL brings a traditional Indian card game into a modern digital format, combining royal-themed visuals, interactive gameplay, character customization, and online multiplayer.
+
+**A classic royal game, reimagined for the digital world.**
+
+👑 *RAJA RANI : CLASSIC ROYAL*
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of this software, subject to the conditions of the MIT License.
+
+See the [LICENSE](LICENSE) file for full details.
+
