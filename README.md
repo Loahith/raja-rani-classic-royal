@@ -1,40 +1,286 @@
-# RAJA RANI : CLASSIC ROYAL (Stage 2)
+# 👑 RAJA RANI : CLASSIC ROYAL
 
-Stage 2 visual, character art, animation, and audio upgrade for **Raja Rani: Classic Royal**, built with Flutter, Dart, and Material 3.
+### A Royal Multiplayer Card Game
 
-## Stage 1 & Stage 2 Features
-- **Home Screen:** Royal front-page artwork (`assets/backgrounds/home_front.jpg`) with entrance fade-in, subtle ambient glow, hover/click animations, and audio/haptics.
-- **2D Indian Royal Character Art System:** Original bust portraits for all 8 roles (`Raja`, `Rani`, `Rajkumar`, `Mantri`, `Senapati`, `Soldier`, `Police`, `Thief`) with dynamic expression overlays across 10 moods (`idle`, `happy`, `angry`, `suspicious`, `thinking`, `shocked`, `laughing`, `sad`, `confident`, `celebration`) in [royal_character_portrait.dart](lib/shared/widgets/royal_character_portrait.dart).
-- **Palace Backdrops:** Dedicated `PalaceBackdrop` scene switcher combining generated PNG palace scenes (`royal_throne_room.png`, `chit_selection_room.png`) and layered Indian royal vector palace fallbacks for remaining scenes. See [ASSET_CHECKLIST.md](ASSET_CHECKLIST.md) for asset status and generation prompts.
-- **Player Setup:** 4–8 players, add/remove controls, character avatar selector, custom/default names, seat reordering, and validation.
-- **Secret Chit System & Rank-Chain Gameplay:** Animated chit shuffle & 3D flip reveal, Raja-first rank hunt (`Raja → Rani → ... → Police → Thief`), wrong-guess card swaps with private peek, and final-card scoring.
-- **Celebrations & Scoreboard:** Animated score count-up, winning crown, and confetti burst.
-- **Functional Audio, Haptics & Persistence:** Bundled original `.wav` royal music loop + 12 game SFX cues, volume sliders, vibration toggle, and `SharedPreferences` local persistence.
+RAJA RANI : CLASSIC ROYAL is a digital adaptation of the traditional Raja Rani card game, bringing classic royal gameplay to Android with an engaging interface, character animations, multiplayer rooms, bots, and online gameplay.
 
-## Prerequisites
-- Flutter SDK (3.50+ / Dart 3.14+)
-- Android SDK / Android Studio (required only for building Android APKs or running on Android emulators/devices)
+The game combines traditional role-based guessing with a modern gaming experience, allowing friends and players from different locations to play together.
 
-## Setup & Run Instructions
+**Project Status:** Completed
+
+---
+
+## 🎮 Game Features
+
+### 1. Royal Home Screen
+- Royal-themed home screen with custom artwork.
+- Animated screen transitions.
+- Ambient visual effects.
+- Interactive buttons and navigation.
+- Audio and haptic feedback.
+
+### 2. Royal Characters
+- Eight unique royal characters:
+  - Raja
+  - Rani
+  - Rajkumar
+  - Mantri
+  - Senapati
+  - Soldier
+  - Police
+  - Thief
+- Original character portraits.
+- Multiple character expressions and moods.
+- Custom character card presentation.
+
+### 3. Player Management
+- Support for 4–8 players.
+- Add and remove players.
+- Custom player names.
+- Avatar selection.
+- Player seat reordering.
+- Automatic bot support when there are fewer than four human players.
+
+### 4. Secret Chit System
+- Randomized role distribution.
+- Animated card shuffling.
+- 3D card flip animations.
+- Private role reveals.
+- Secret role information for each player.
+
+### 5. Royal Gameplay
+- Traditional role-based guessing system.
+- Raja begins the guessing round.
+- Role progression follows the royal hierarchy.
+- Wrong guesses trigger the card-swapping mechanic.
+- Private card peeking.
+- Final role reveal and score calculation.
+
+### 6. Scoring and Results
+- Automatic score calculation.
+- Animated scoreboard.
+- Score count-up effects.
+- Winner announcement.
+- Crown celebration effects.
+- Confetti animations.
+
+### 7. Online Multiplayer
+- Online multiplayer rooms.
+- Room creation and joining.
+- Player readiness management.
+- Real-time game communication.
+- Player reconnection support.
+- Room management and bot support.
+
+### 8. Audio and Haptics
+- Original royal background music.
+- Game sound effects.
+- Music and sound volume controls.
+- Vibration settings.
+- Shared preference-based settings persistence.
+
+### 9. Customization
+- Custom player avatars.
+- Custom card image support.
+- Image processing for custom character cards.
+- Shared custom card images within online rooms.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Mobile application | Flutter |
+| Programming language | Dart |
+| Backend | Node.js |
+| Backend language | TypeScript |
+| Real-time communication | Socket.IO |
+| Authentication | Supabase |
+| Database / backend services | Supabase |
+| Local preferences | SharedPreferences |
+| Build platform | Android |
+
+---
+
+## 🎨 Design
+
+The application uses a royal-inspired visual theme.
+
+| Element | Color |
+|---|---|
+| Main background | `#160E29` |
+| Card background | `#251B3D` |
+| Royal gold | `#F5B82E` |
+| Primary text | White |
+| Secondary text | Light Gray |
+
+The interface combines royal artwork, animated cards, character portraits, and smooth transitions.
+
+---
+
+## 📁 Project Structure
+
+```text
+raja_rani_classic_royal/
+│
+├── android/
+├── assets/
+│   ├── backgrounds/
+│   ├── characters/
+│   ├── audio/
+│   └── ...
+│
+├── lib/
+│   ├── core/
+│   ├── features/
+│   └── shared/
+│
+├── server/
+│   ├── src/
+│   ├── tests/
+│   └── package.json
+│
+├── web/
+├── test/
+├── pubspec.yaml
+└── README.md
+```
+
+---
+
+## ⚙️ Requirements
+
+- Flutter SDK
+- Dart SDK
+- Node.js and npm
+- Android SDK
+- Supabase project credentials
+- Git
+
+---
+
+## 🚀 Installation and Setup
+
+### 1. Clone the repository
+
 ```bash
-# 1. Fetch dependencies
+git clone https://github.com/Loahith/raja-rani-classic-royal.git
+```
+
+```bash
+cd raja-rani-classic-royal
+```
+
+### 2. Install Flutter dependencies
+
+```bash
 flutter pub get
-
-# 2. Run static analysis
-flutter analyze
-
-# 3. Run all unit and widget tests
-flutter test
-
-# 4. Run on Chrome or connected Android device
-flutter run -d chrome
 ```
 
-## Build Commands
+### 3. Configure the backend
+
+Navigate to the server directory:
+
 ```bash
-# Android Debug APK (requires Android SDK)
-flutter build apk --debug
-
-# Web Release Bundle
-flutter build web --release
+cd server
 ```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Configure your environment variables using the provided `.env.example` file. Add your Supabase project credentials and the required application settings.
+
+### 4. Start the backend
+
+For development:
+
+```bash
+npm run dev
+```
+
+### 5. Run the application
+
+Open another terminal in the project root:
+
+```bash
+flutter run
+```
+
+---
+
+## 📦 Build APK
+
+To generate a release APK:
+
+```bash
+flutter build apk --release
+```
+
+The generated APK will be available at:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+---
+
+## 🧪 Testing
+
+Run Flutter analysis:
+
+```bash
+flutter analyze
+```
+
+Run Flutter tests:
+
+```bash
+flutter test
+```
+
+Run backend tests from the `server` directory:
+
+```bash
+npm test
+```
+
+Build the backend:
+
+```bash
+npm run build
+```
+
+---
+
+## 🌐 Online Multiplayer
+
+The project includes a Node.js backend for online multiplayer functionality.
+
+The backend supports room management, player connections, game events, reconnection handling, and bot-related operations.
+
+Online multiplayer requires the backend to be running and the Supabase configuration to be valid.
+
+---
+
+
+## 👨‍💻 Developer
+
+**Loahith V**
+
+GitHub: [@Loahith](https://github.com/Loahith)
+
+Project Repository: [RAJA RANI : CLASSIC ROYAL](https://github.com/Loahith/raja-rani-classic-royal)
+
+---
+
+## 🏆 Project Completion
+
+RAJA RANI : CLASSIC ROYAL brings a traditional Indian card game into a modern digital format, combining royal-themed visuals, interactive gameplay, character customization, and online multiplayer.
+
+**A classic royal game, reimagined for the digital world.**
+
+👑 *RAJA RANI : CLASSIC ROYAL*
