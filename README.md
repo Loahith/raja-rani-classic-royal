@@ -1,6 +1,14 @@
+<p align="center">
+  <img src="assets/images/branding/app_launcher_icon.png" alt="Raja Rani Classic Royal App Icon" width="130" />
+</p>
+
 # 👑 RAJA RANI : CLASSIC ROYAL
 
 ### A Royal Multiplayer Card Game
+
+<p align="center">
+  <img src="assets/backgrounds/home_front_wide.jpg" alt="Raja Rani Classic Royal Banner" width="100%" />
+</p>
 
 RAJA RANI : CLASSIC ROYAL is a digital adaptation of the traditional Raja Rani card game, bringing classic royal gameplay to Android with an engaging interface, character animations, multiplayer rooms, bots, and online gameplay.
 
@@ -84,6 +92,78 @@ The game combines traditional role-based guessing with a modern gaming experienc
 - Custom card image support.
 - Image processing for custom character cards.
 - Shared custom card images within online rooms.
+
+---
+
+## 🖼️ Visual Gallery
+
+### Branding & Splash Screens
+
+| App Icon | Royal Crest | Loading (Landscape) | Loading (Portrait) |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/images/branding/app_launcher_icon.png" alt="App Icon" width="110" /> | <img src="assets/images/branding/royal_crest.png" alt="Royal Crest" width="180" /> | <img src="assets/backgrounds/loading_bg.jpg" alt="Loading Screen Landscape" width="220" /> | <img src="assets/backgrounds/loading_bg_mobile.jpg" alt="Loading Screen Portrait" width="100" /> |
+
+### Home Screen Artwork
+
+| Home Front (Portrait) | Home Front (Widescreen) | Palace Hall (Portrait) | Palace Hall (Widescreen) |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/backgrounds/home_front.jpg" alt="Home Front Portrait" width="110" /> | <img src="assets/backgrounds/home_front_wide.jpg" alt="Home Front Widescreen" width="200" /> | <img src="assets/backgrounds/home_bg_portrait.jpg" alt="Home Background Portrait" width="110" /> | <img src="assets/backgrounds/home_bg_wide.jpg" alt="Home Background Widescreen" width="200" /> |
+
+### Royal Role Cards
+
+| Card Back | Raja | Rani | Rajkumar | Mantri |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="assets/images/role_cards/card_back.jpg" alt="Card Back" width="110" /> | <img src="assets/images/role_cards/raja_card.jpg" alt="Raja Card" width="110" /> | <img src="assets/images/role_cards/rani_card.jpg" alt="Rani Card" width="110" /> | <img src="assets/images/role_cards/rajkumar_card.jpg" alt="Rajkumar Card" width="110" /> | <img src="assets/images/role_cards/mantri_card.jpg" alt="Mantri Card" width="110" /> |
+
+| Senapati | Soldier | Police | Thief |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/images/role_cards/senapati_card.jpg" alt="Senapati Card" width="110" /> | <img src="assets/images/role_cards/soldier_card.jpg" alt="Soldier Card" width="110" /> | <img src="assets/images/role_cards/police_card.jpg" alt="Police Card" width="110" /> | <img src="assets/images/role_cards/thief_card.jpg" alt="Thief Card" width="110" /> |
+
+### Royal Character Portraits
+
+| Raja | Rani | Rajkumar | Mantri |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/images/characters/raja/raja_main.png" alt="Raja" width="110" /> | <img src="assets/images/characters/rani/rani_main.png" alt="Rani" width="110" /> | <img src="assets/images/characters/rajkumar/rajkumar_main.png" alt="Rajkumar" width="110" /> | <img src="assets/images/characters/mantri/mantri_main.png" alt="Mantri" width="110" /> |
+
+| Senapati | Soldier | Police | Thief |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/images/characters/senapati/senapati_main.png" alt="Senapati" width="110" /> | <img src="assets/images/characters/soldier/soldier_main.png" alt="Soldier" width="110" /> | <img src="assets/images/characters/police/police_main.png" alt="Police" width="110" /> | <img src="assets/images/characters/thief/thief_main.png" alt="Thief" width="110" /> |
+
+### Palace Backdrops & Scenes
+
+| Royal Throne Room | Chit Selection Room | Interrogation Hall | Royal Court Reveal |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/images/backgrounds/royal_throne_room.png" alt="Royal Throne Room" width="140" /> | <img src="assets/images/backgrounds/chit_selection_room.png" alt="Chit Selection Room" width="140" /> | <img src="assets/images/backgrounds/interrogation_hall.png" alt="Interrogation Hall" width="140" /> | <img src="assets/images/backgrounds/royal_court_reveal.png" alt="Royal Court Reveal" width="140" /> |
+
+| Palace Courtyard | Victory Stage | Defeat Scene | Night Palace |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/images/backgrounds/palace_courtyard.png" alt="Palace Courtyard" width="140" /> | <img src="assets/images/backgrounds/victory_stage.png" alt="Victory Stage" width="140" /> | <img src="assets/images/backgrounds/defeat_scene.png" alt="Defeat Scene" width="140" /> | <img src="assets/images/backgrounds/night_palace.png" alt="Night Palace" width="140" /> |
+
+### Selectable Player Avatars
+
+<p align="center">
+  <img src="assets/images/avatars/iron_man.png" alt="Iron Man" width="64" />
+  <img src="assets/images/avatars/captain_america.png" alt="Captain America" width="64" />
+  <img src="assets/images/avatars/thor.png" alt="Thor" width="64" />
+  <img src="assets/images/avatars/hulk.png" alt="Hulk" width="64" />
+  <img src="assets/images/avatars/spiderman.png" alt="Spiderman" width="64" />
+  <img src="assets/images/avatars/black_panther.png" alt="Black Panther" width="64" />
+  <img src="assets/images/avatars/batman.png" alt="Batman" width="64" />
+  <img src="assets/images/avatars/superman.png" alt="Superman" width="64" />
+  <img src="assets/images/avatars/flash.png" alt="Flash" width="64" />
+  <img src="assets/images/avatars/red_ranger.png" alt="Red Ranger" width="64" />
+  <img src="assets/images/avatars/blue_ranger.png" alt="Blue Ranger" width="64" />
+  <img src="assets/images/avatars/ben10.png" alt="Ben 10" width="64" />
+  <img src="assets/images/avatars/four_arms.png" alt="Four Arms" width="64" />
+  <img src="assets/images/avatars/pikachu.png" alt="Pikachu" width="64" />
+  <img src="assets/images/avatars/charizard.png" alt="Charizard" width="64" />
+  <img src="assets/images/avatars/squirtle.png" alt="Squirtle" width="64" />
+  <img src="assets/images/avatars/eevee.png" alt="Eevee" width="64" />
+  <img src="assets/images/avatars/gengar.png" alt="Gengar" width="64" />
+  <img src="assets/images/avatars/mewtwo.png" alt="Mewtwo" width="64" />
+  <img src="assets/images/avatars/tom.png" alt="Tom" width="64" />
+  <img src="assets/images/avatars/jerry.png" alt="Jerry" width="64" />
+</p>
 
 ---
 
@@ -186,7 +266,6 @@ Navigate to the server directory:
 cd server
 ```
 
-<<<<<<< HEAD
 Install dependencies:
 
 ```bash
